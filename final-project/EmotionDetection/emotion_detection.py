@@ -17,11 +17,11 @@ def emotion_detector(text_to_analyze):
         dominant_emotion = max(emotions, key=emotions.get)
 
     elif response.status_code == 500:
-        emotions = None
+        emotions = {}
         dominant_emotion = None
     
     else:
-        emotions = None
+        emotions = {}
         dominant_emotion = None
 
     return {"emotions": emotions, "dominant_emotion": dominant_emotion}
