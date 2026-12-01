@@ -19,7 +19,7 @@ def emotion_detect():
     emotions = response["emotions"]
     dominant_emotion = response["dominant_emotion"]
 
-    if len(emotions) > 0:
+    if dominant_emotion != None:
         formatted_emotions = ", ".join(f"'{k}': {v}" for k, v in emotions.items())
         
         formatted_response = (
@@ -27,8 +27,8 @@ def emotion_detect():
             f' The dominant emotion is {dominant_emotion}.'
             )
         return formatted_response
-
-    return "Invalid input. Try again!"
+    else:
+        return "Invalid Text! Please try again!"
 
 @app.route("/")
 def render_index_page():
