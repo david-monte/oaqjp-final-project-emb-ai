@@ -1,9 +1,5 @@
-from flask import Flask, render_template, request
 import requests, json
 
-
-# Initiate the flask app
-app = Flask("Sentiment Analyzer")
 
 def emotion_detector(text_to_analyze):
     url = 'https://sn-watson-emotion.labs.skills.network/v1/watson.runtime.nlp.v1/NlpService/EmotionPredict'
