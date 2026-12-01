@@ -1,3 +1,5 @@
+"""Flask server for Emotion Detection application."""
+
 from flask import Flask, render_template, request
 from EmotionDetection.emotion_detection import emotion_detector
 
@@ -12,23 +14,20 @@ def emotion_detect():
         function. The output returned shows the label and its confidence 
         score for the provided text.
     '''
-    
     text_to_analyze = request.args.get("textToAnalyze")
 
     response = emotion_detector(text_to_analyze)
     emotions = response["emotions"]
     dominant_emotion = response["dominant_emotion"]
 
-    if dominant_emotion != None:
+    if dominant_emotion is not None:
         formatted_emotions = ", ".join(f"'{k}': {v}" for k, v in emotions.items())
-        
         formatted_response = (
             f'For the given statement, the system response is: {formatted_emotions}.' 
             f' The dominant emotion is {dominant_emotion}.'
             )
         return formatted_response
-    else:
-        return "Invalid Text! Please try again!"
+    return "Invalid Text! Please try again!"
 
 @app.route("/")
 def render_index_page():
@@ -39,6 +38,5 @@ def render_index_page():
 
 
 if __name__ == "__main__":
-    ''' This functions executes the flask app and deploys it on localhost:5000
-    '''
+    #This functions executes the flask app and deploys it on localhost:5000
     app.run(host="0.0.0.0", port=5000, debug=True)
